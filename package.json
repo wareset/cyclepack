@@ -41,9 +41,7 @@
   },
   "devDependencies": {
     "dester": "1.0.x",
-    "jest": "^29.3.1"
-  },
-  "peerDependencies": {
-    "typescript": "5.x"
+    "jest": "^29.3.1",
+    "typescript": "*"
   }
 }
