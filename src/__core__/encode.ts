@@ -26,6 +26,7 @@ export default function encode(data: any, options?: EncodeOrUnevalOptions) {
 
   const listValues: any[] = []
   const listResult: any[] = []
+  const listInstancesIdx: number[] = []
 
   const filterByList: any[] = (options.filterByList || []).slice()
   const filterByFunction = options.filterByFunction || noopReturnTrue
@@ -164,7 +165,9 @@ export default function encode(data: any, options?: EncodeOrUnevalOptions) {
             if (n == null || n === v) {
               n = NaN
             } else {
+              listInstancesIdx.push(idx)
               n = 'f' + parse(n, 1, 1)
+              listInstancesIdx.pop()
             }
             break
           default:
@@ -231,7 +234,9 @@ export default function encode(data: any, options?: EncodeOrUnevalOptions) {
                       '_' +
                       (v.name in ALLOWED_ERRORS ? '' : parse(v.name, 1))
                   } else {
+                    listInstancesIdx.push(idx)
                     n = 'E' + parse(n, 1, 1)
+                    listInstancesIdx.pop()
                   }
                   break
 
@@ -354,7 +359,9 @@ export default function encode(data: any, options?: EncodeOrUnevalOptions) {
                           : NaN
                     } else {
                       // User Class
+                      listInstancesIdx.push(idx)
                       n = 'C' + parse(n, 1, 1)
+                      listInstancesIdx.pop()
                     }
                   }
               }
@@ -367,6 +374,12 @@ export default function encode(data: any, options?: EncodeOrUnevalOptions) {
           filterByList.push(listValues.pop())
           idx = -1
         }
+      } else {
+        if (listInstancesIdx.length && listInstancesIdx.indexOf(idx) > -1) {
+          throw new Error(
+            `The "${n.constructor.name}" instance is repeated in the prepared return value.`
+          )
+        }
       }
     } else {
       idx = -1
@@ -376,5 +389,5 @@ export default function encode(data: any, options?: EncodeOrUnevalOptions) {
   }
 
   parse(data)
-  return (data = listResult.join('·')) === 'u' ? '' : data
+  return (data = listResult.join('·')) === 'u' ? '' : (data as string)
 }
