@@ -67,7 +67,7 @@ export default function decode(data: string, options?: DecodeOptions) {
         if (idx && !(idx in temp)) {
           let s: any
           let v: any = data[+idx]
-          // temp[idx] = null
+          temp[idx] = void 0
           if (v)
             switch (v[0]) {
               // undefined

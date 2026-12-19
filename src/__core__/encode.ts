@@ -376,8 +376,8 @@ export default function encode(data: any, options?: EncodeOrUnevalOptions) {
         }
       } else {
         if (listInstancesIdx.length && listInstancesIdx.indexOf(idx) > -1) {
-          throw new Error(
-            `The "${n.constructor.name}" instance is repeated in the prepared return value.`
+          console.warn(
+            `CyclepackEncode: The "${n.name || n.constructor.name}" instance is repeated in the prepared return value.`
           )
         }
       }
